@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIPER X - Local Demo</title>
+  <meta name="description" content="GiperX">
+  <meta name="author" content="ThanosX">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('images/bak.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    #customAlert {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .alertBox {
+      background: #333;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+    }
+    .alertBox button { margin: 10px; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    .yes { background: green; } .no { background: red; }
+    .container {
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      padding: 20px; border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+    #controls {
+      display: flex; justify-content: center; align-items: center;
+      padding: 10px 20px; background-color: rgba(0,0,0,0.8);
+      color: red; font-size: 16px; border-radius: 5px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #controls.show { opacity: 1; visibility: visible; }
+    .logo img { width: 120px; height: auto; margin-bottom: 20px; }
+    .input-field {
+      display: block; width: 90%; max-width: 300px;
+      padding: 10px; margin: 10px auto 20px; font-size: 16px; text-align: center;
+      color: white; background: transparent; border: 2px solid white; border-radius: 10px; outline: none;
+    }
+    .input-field::placeholder { color: rgba(255,255,255,0.6); }
+    button, a {
+      display: block; width: 90%; max-width: 300px; padding: 15px; margin: 10px auto;
+      font-size: 16px; text-decoration: none; text-align: center; color: white;
+      background: transparent; border: 2px solid white; border-radius: 10px; cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover, a:hover { background: rgba(255,255,255,0.1); }
+    .loading { margin: 20px auto; font-size: 18px; color: #fff; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="customAlert">
+      <div class="alertBox">
+        <p>هل ترغب بتحميل التطبيق؟</p>
+        <button class="yes" id="yesBtn">نعم</button>
+        <button class="no" id="noBtn">لا</button>
+      </div>
+    </div>
+
+    <div id="controls"><div class="loading"></div></div>
+
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo">
+    </div>
+
+    <div class="from">
+      <input type="text" class="input-field" id="id" placeholder="ID">
+      <input type="text" class="input-field" id="activationCode" placeholder="Key">
+      <button id="loginBtn">Login</button>
+      <a href="https://t.me/appleking077s" target="_blank">TELEGRAM CHANNEL</a>
+    </div>
+  </div>
+
+  <script>
+    // WARNING: This is a LOCAL-DEMO only. Do NOT use this approach in production.
+    // Client-side key checking is insecure: any user can read/modify this JS.
+
+    document.getElementById("yesBtn").addEventListener("click", function() {
+      open('https://thanosx.icu/apple/download/');
+    });
+    document.getElementById("noBtn").addEventListener("click", function() {
+      document.getElementById("customAlert").style.display = "none";
+    });
+
+    const inputField = document.getElementById('id');
+    inputField.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('controls');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 6000);
+    }
+
+    // === Allowed keys (from your message) ===
+    const allowedKeys = [
+      "WFFZ7-M2NP3-LGJO1-8QZEG",
+      "OZ6Z4-JGBB6-4K00Q-IITMY",
+      "CS8C0-WHSIA-7ORMV-36URF",
+      "FJ1JM-JSKER-VQAGP-LI0HE",
+      "1C178-UTBVA-OFRKV-XU462"
+    ];
+
+    // Normalize function to compare ignoring surrounding spaces and case (if you want case-sensitive remove .toUpperCase())
+    function normalizeKey(k) {
+      return k.trim();
+    }
+
+    // Login button handler — LOCAL DEMO: checks key in allowedKeys client-side
+    document.getElementById('loginBtn').addEventListener('click', function () {
+      const idEl = document.getElementById('id');
+      const codeEl = document.getElementById('activationCode');
+      const id = idEl.value.trim();
+      const code = codeEl.value;
+
+      if (!id) {
+        showToast('Iltimos, ID kiriting'); // Please enter ID
+        return;
+      }
+      if (!code) {
+        showToast('Iltimos, Key kiriting'); // Please enter Key
+        return;
+      }
+
+      // Demo check: if code matches one of allowedKeys -> redirect to hack.html
+      const found = allowedKeys.some(k => normalizeKey(k) === normalizeKey(code));
+
+      if (found) {
+        // If you want to pass data to hack.html via POST, you need a form submit:
+        // Create a form and submit (so hack.html can read POST data if server handles it).
+        const form = document.createElement('form');
+        form.method = 'GET'; // or POST if server handles it
+        form.action = 'hack.html';
+        // append params
+        const in1 = document.createElement('input'); in1.type='hidden'; in1.name='id'; in1.value = id; form.appendChild(in1);
+        const in2 = document.createElement('input'); in2.type='hidden'; in2.name='key'; in2.value = code; form.appendChild(in2);
+        document.body.appendChild(form);
+        form.submit();
+
+        // Alternatively, simple redirect:
+        // window.location.href = 'hack.html';
+      } else {
+        showToast('Key noto\'g\'ri yoki ro\'yxatda mavjud emas'); // Key invalid / not in list
+      }
+    });
+
+    // Optional: allow Enter key on inputs to trigger login
+    document.querySelectorAll('.input-field').forEach(el => {
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') {
+          document.getElementById('loginBtn').click();
+        }
+      });
+    });
+
+    // Note: keep the fetch('otp.php') logic elsewhere if you want to revert to server-side later.
+  </script>
+</body>
+</html>
